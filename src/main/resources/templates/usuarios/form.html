@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${editing} ? 'Editar Usuario' : 'Crear Usuario'"></title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <header class="page-head">
+        <div class="brand-block">
+            <span class="eyebrow">Formulario Usuarios</span>
+            <h1 class="headline" th:text="${editing} ? 'Editar usuario' : 'Registrar usuario'"></h1>
+            <p class="subline">Completa la informacion institucional y asigna el rol correspondiente.</p>
+        </div>
+    </header>
+
+    <section class="card">
+        <form th:action="${editing} ? @{/usuarios/{id}/editar(id=${usuarioId})} : @{/usuarios}"
+              th:object="${usuarioForm}"
+              method="post"
+              class="form-grid">
+            <div>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" th:field="*{nombre}">
+                <p class="error-text" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+            </div>
+
+            <div>
+                <label for="apellido">Apellido</label>
+                <input id="apellido" type="text" th:field="*{apellido}">
+                <p class="error-text" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></p>
+            </div>
+
+            <div class="full">
+                <label for="email">Correo institucional</label>
+                <input id="email" type="email" th:field="*{email}">
+                <p class="error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            </div>
+
+            <div class="full">
+                <label for="password">
+                    Contrasena
+                    <span class="muted" th:if="${editing}">(opcional al editar)</span>
+                </label>
+                <input id="password" type="password" th:field="*{password}">
+                <p class="error-text" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+            </div>
+
+            <div class="full">
+                <label for="roleId">Rol</label>
+                <select id="roleId" th:field="*{roleId}">
+                    <option value="">Seleccionar rol</option>
+                    <option th:each="r : ${roles}" th:value="${r.idRole}" th:text="${r.name}"></option>
+                </select>
+                <p class="error-text" th:if="${#fields.hasErrors('roleId')}" th:errors="*{roleId}"></p>
+            </div>
+
+            <div class="full inline">
+                <button class="btn btn-primary" type="submit" th:text="${editing} ? 'Guardar cambios' : 'Crear usuario'"></button>
+                <a class="btn btn-secondary" th:href="@{/usuarios}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

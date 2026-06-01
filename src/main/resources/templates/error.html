@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <section class="card auth-card" style="max-width: 520px; margin: 8vh auto;">
+        <span class="eyebrow">Error de aplicacion</span>
+        <h1 class="title">Ocurrio un problema</h1>
+        <p><strong th:text="${status}"></strong> - <span th:text="${error}"></span></p>
+        <p class="alert alert-error" th:text="${message}"></p>
+        <a class="btn btn-secondary" th:href="@{/dashboard}">Volver al panel</a>
+    </section>
+</main>
+</body>
+</html>

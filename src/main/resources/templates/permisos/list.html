@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permisos | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <header class="page-head">
+        <div class="brand-block">
+            <span class="eyebrow">Modulo Permisos</span>
+            <h1 class="headline">Catalogo de permisos</h1>
+            <p class="subline">Administra el inventario de permisos usados por los roles del sistema.</p>
+        </div>
+    </header>
+
+    <section class="card">
+        <div class="toolbar">
+            <a class="btn btn-secondary" th:href="@{/dashboard}">Volver al panel</a>
+        </div>
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+        <h2 class="title">Crear permiso</h2>
+        <form th:action="@{/permisos}" th:object="${permissionForm}" method="post" class="form-grid">
+            <div>
+                <label for="name">Nombre</label>
+                <input id="name" type="text" th:field="*{name}" placeholder="READ_USERS">
+                <p class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+            </div>
+
+            <div>
+                <label for="description">Descripcion</label>
+                <input id="description" type="text" th:field="*{description}">
+            </div>
+
+            <div class="full">
+                <button class="btn btn-primary" type="submit">Crear permiso</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripcion</th>
+                <th>Actualizar</th>
+                <th>Eliminar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${permissions}">
+                <td th:text="${p.idPermission}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.description}"></td>
+                <td>
+                    <form th:action="@{/permisos/{id}/actualizar(id=${p.idPermission})}" method="post">
+                        <input type="text" name="name" th:value="${p.name}" required>
+                        <input type="text" name="description" th:value="${p.description}">
+                        <button class="btn btn-secondary" type="submit">Guardar</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/permisos/{id}/eliminar(id=${p.idPermission})}" method="post">
+                        <button class="btn btn-danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

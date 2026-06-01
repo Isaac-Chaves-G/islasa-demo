@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <header class="page-head">
+        <div class="brand-block">
+            <span class="eyebrow">Modulo Roles</span>
+            <h1 class="headline">Gestion de roles y permisos</h1>
+            <p class="subline">Define perfiles de acceso y administra los permisos asociados.</p>
+        </div>
+    </header>
+
+    <section class="card">
+        <div class="toolbar">
+            <a class="btn btn-primary" th:href="@{/roles/nuevo}">Crear rol</a>
+            <a class="btn btn-secondary" th:href="@{/dashboard}">Volver al panel</a>
+        </div>
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    </section>
+
+    <section class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Rol</th>
+                <th>Descripcion</th>
+                <th>Permisos actuales</th>
+                <th>Asociar permiso</th>
+                <th>Eliminar rol</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${roles}">
+                <td><span class="pill" th:text="${r.name}"></span></td>
+                <td th:text="${r.description}"></td>
+                <td>
+                    <div th:if="${#sets.isEmpty(r.permissions)}" class="muted">Sin permisos</div>
+                    <div th:each="p : ${r.permissions}" class="inline" style="margin-bottom: 0.4rem;">
+                        <span class="pill" th:text="${p.name}"></span>
+                        <form th:action="@{/roles/{id}/permisos/{permissionId}/eliminar(id=${r.idRole},permissionId=${p.idPermission})}"
+                              method="post">
+                            <button class="btn btn-secondary" type="submit">Quitar</button>
+                        </form>
+                    </div>
+                </td>
+                <td>
+                    <form th:action="@{/roles/{id}/permisos(id=${r.idRole})}" method="post">
+                        <select name="permissionId" required>
+                            <option value="">Seleccionar permiso</option>
+                            <option th:each="p : ${permissions}" th:value="${p.idPermission}" th:text="${p.name}"></option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">Asociar</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/roles/{id}/eliminar(id=${r.idRole})}" method="post">
+                        <button class="btn btn-danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

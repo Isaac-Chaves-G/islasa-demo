@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <header class="page-head">
+        <div class="brand-block">
+            <span class="eyebrow">Panel MVC</span>
+            <h1 class="headline">Control de acceso y gestion</h1>
+            <p class="subline">
+                Bienvenido, <strong sec:authentication="name"></strong>. Desde aqui puedes administrar
+                usuarios, roles y permisos segun tu autorizacion.
+            </p>
+        </div>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Cerrar sesion</button>
+        </form>
+    </header>
+
+    <section class="card">
+        <h2 class="title">Modulos disponibles</h2>
+        <div class="dashboard-actions">
+            <a class="action-card"
+               th:href="@{/usuarios}"
+               sec:authorize="hasAnyAuthority('READ_USERS','WRITE_USERS','DELETE_USERS','MANAGE_ROLES')">
+                <strong>Gestionar usuarios</strong>
+                <span class="soft">Listado, registro, edicion, asignacion de rol y eliminacion.</span>
+            </a>
+
+            <a class="action-card"
+               th:href="@{/roles}"
+               sec:authorize="hasAuthority('MANAGE_ROLES')">
+                <strong>Gestionar roles</strong>
+                <span class="soft">Crear rol, asociar permisos y eliminar roles sin usuarios activos.</span>
+            </a>
+
+            <a class="action-card"
+               th:href="@{/permisos}"
+               sec:authorize="hasAuthority('MANAGE_ROLES')">
+                <strong>Gestionar permisos</strong>
+                <span class="soft">Alta, actualizacion y eliminacion de permisos del sistema.</span>
+            </a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

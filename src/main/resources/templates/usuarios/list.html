@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <header class="page-head">
+        <div class="brand-block">
+            <span class="eyebrow">Modulo Usuarios</span>
+            <h1 class="headline">Administracion de usuarios</h1>
+            <p class="subline">Gestiona altas, ediciones, asignacion de rol y eliminacion de cuentas.</p>
+        </div>
+    </header>
+
+    <section class="card">
+        <div class="toolbar">
+            <a class="btn btn-primary" th:href="@{/usuarios/nuevo}">Registrar usuario</a>
+            <a class="btn btn-secondary" th:href="@{/dashboard}">Volver al panel</a>
+        </div>
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+        <form class="inline" th:action="@{/usuarios}" method="get">
+            <label for="rol">Filtrar por rol</label>
+            <select id="rol" name="rol">
+                <option value="">Todos</option>
+                <option th:each="r : ${roles}"
+                        th:value="${r.name}"
+                        th:text="${r.name}"
+                        th:selected="${r.name == selectedRol}">
+                </option>
+            </select>
+            <button class="btn btn-secondary" type="submit">Aplicar filtro</button>
+        </form>
+    </section>
+
+    <section class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol actual</th>
+                <th>Asociar rol</th>
+                <th>Quitar rol</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.idUsuario}"></td>
+                <td th:text="${u.nombre + ' ' + u.apellido}"></td>
+                <td th:text="${u.email}"></td>
+                <td>
+                    <span class="pill" th:text="${u.role != null ? u.role.name : 'SIN_ROL'}"></span>
+                </td>
+                <td>
+                    <form th:action="@{/usuarios/{id}/rol(id=${u.idUsuario})}" method="post" class="inline">
+                        <select name="roleId" required>
+                            <option value="">Seleccionar</option>
+                            <option th:each="r : ${roles}" th:value="${r.idRole}" th:text="${r.name}"></option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">Asignar</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/usuarios/{id}/rol/eliminar(id=${u.idUsuario})}" method="post">
+                        <button class="btn btn-secondary" type="submit">Quitar</button>
+                    </form>
+                </td>
+                <td>
+                    <div class="inline">
+                        <a class="btn btn-secondary" th:href="@{/usuarios/{id}/editar(id=${u.idUsuario})}">Editar</a>
+                        <form th:action="@{/usuarios/{id}/eliminar(id=${u.idUsuario})}" method="post">
+                            <button class="btn btn-danger" type="submit">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

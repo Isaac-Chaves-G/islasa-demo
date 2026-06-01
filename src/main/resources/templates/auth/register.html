@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container auth-layout">
+    <section class="card auth-showcase">
+        <div>
+            <span class="eyebrow">Registro Institucional</span>
+            <h1 class="headline">Crea tu acceso al modulo MVC</h1>
+            <p class="subline">
+                El sistema valida correos institucionales y asigna control de acceso
+                para operar usuarios, roles y permisos.
+            </p>
+            <div class="showcase-grid">
+                <div class="metric">
+                    <strong>Alta segura</strong>
+                    <span>Contrasenas encriptadas con BCrypt</span>
+                </div>
+                <div class="metric">
+                    <strong>Dominio Icesi</strong>
+                    <span>Solo cuentas @icesi.edu.co</span>
+                </div>
+                <div class="metric">
+                    <strong>Gestor de roles</strong>
+                    <span>Flujos completos para taller MVC</span>
+                </div>
+                <div class="metric">
+                    <strong>Interfaz responsive</strong>
+                    <span>Diseno funcional en desktop y movil</span>
+                </div>
+            </div>
+        </div>
+        <p class="soft">Acesso de estudiantes, entrenadores y administradores</p>
+    </section>
+
+    <section class="card auth-card">
+        <h2 class="title">Registrar usuario</h2>
+        <p class="muted">Solo se permiten cuentas institucionales @icesi.edu.co.</p>
+
+        <form th:action="@{/register}" th:object="${registerForm}" method="post" class="form-grid">
+            <div>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" th:field="*{nombre}">
+                <p class="error-text" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+            </div>
+
+            <div>
+                <label for="apellido">Apellido</label>
+                <input id="apellido" type="text" th:field="*{apellido}">
+                <p class="error-text" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></p>
+            </div>
+
+            <div class="full">
+                <label for="email">Correo institucional</label>
+                <input id="email" type="email" th:field="*{email}" placeholder="usuario@icesi.edu.co">
+                <p class="error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            </div>
+
+            <div class="full">
+                <label for="password">Contrasena</label>
+                <input id="password" type="password" th:field="*{password}">
+                <p class="error-text" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+            </div>
+
+            <div class="full inline">
+                <button class="btn btn-primary" type="submit">Crear cuenta</button>
+                <a class="btn btn-secondary" th:href="@{/login}">Volver</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

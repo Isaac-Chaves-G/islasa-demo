@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Rol | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container">
+    <header class="page-head">
+        <div class="brand-block">
+            <span class="eyebrow">Nuevo Rol</span>
+            <h1 class="headline">Crear rol operativo</h1>
+            <p class="subline">Selecciona al menos un permiso para habilitar el nuevo perfil.</p>
+        </div>
+    </header>
+
+    <section class="card">
+        <form th:action="@{/roles}" th:object="${roleForm}" method="post" class="form-grid">
+            <div class="full">
+                <label for="name">Nombre del rol</label>
+                <input id="name" type="text" th:field="*{name}" placeholder="ENTRENADOR_AVANZADO">
+                <p class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+            </div>
+
+            <div class="full">
+                <label for="description">Descripcion</label>
+                <textarea id="description" rows="3" th:field="*{description}"></textarea>
+            </div>
+
+            <div class="full">
+                <label for="permissionIds">Permisos del rol (multiseleccion)</label>
+                <select id="permissionIds" th:field="*{permissionIds}" multiple size="10">
+                    <option th:each="p : ${permissions}" th:value="${p.idPermission}" th:text="${p.name}"></option>
+                </select>
+                <p class="error-text" th:if="${#fields.hasErrors('permissionIds')}" th:errors="*{permissionIds}"></p>
+            </div>
+
+            <div class="full inline">
+                <button class="btn btn-primary" type="submit">Crear rol</button>
+                <a class="btn btn-secondary" th:href="@{/roles}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

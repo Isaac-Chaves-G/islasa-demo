@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesion | Fitness App Icesi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="container auth-layout">
+    <section class="card auth-showcase">
+        <div>
+            <span class="eyebrow">Campus Wellness Hub</span>
+            <h1 class="headline">Activa tu rutina universitaria</h1>
+            <p class="subline">
+                Plataforma para gestionar usuarios, roles, permisos y seguimiento de actividad fisica
+                en la Universidad Icesi.
+            </p>
+            <div class="showcase-grid">
+                <div class="metric">
+                    <strong>Usuarios</strong>
+                    <span>Gestion centralizada por roles</span>
+                </div>
+                <div class="metric">
+                    <strong>Seguridad</strong>
+                    <span>Autenticacion y autorizacion granular</span>
+                </div>
+                <div class="metric">
+                    <strong>Thymeleaf</strong>
+                    <span>Vistas MVC listas para evaluacion</span>
+                </div>
+                <div class="metric">
+                    <strong>Spring Boot</strong>
+                    <span>Ejecucion local rapida y estable</span>
+                </div>
+            </div>
+        </div>
+        <p class="soft">Computacion en Internet II · Taller MVC</p>
+    </section>
+
+    <section class="card auth-card">
+        <h2 class="title">Iniciar sesion</h2>
+        <p class="muted">Accede con tu cuenta institucional.</p>
+
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="alert alert-success" th:if="${param.registered}">
+            Registro exitoso. Ya puedes iniciar sesion.
+        </div>
+        <div class="alert alert-error" th:if="${param.error}">
+            Credenciales invalidas. Verifica correo y contrasena.
+        </div>
+        <div class="alert alert-success" th:if="${param.logout}">
+            Sesion cerrada correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <label for="email">Correo institucional</label>
+            <input id="email" type="email" name="email" placeholder="usuario@icesi.edu.co" required>
+
+            <label for="password">Contrasena</label>
+            <input id="password" type="password" name="password" required>
+
+            <button class="btn btn-primary full" type="submit">Entrar al panel</button>
+        </form>
+
+        <div class="footer-links">
+            <span class="muted">No tienes cuenta?</span>
+            <a th:href="@{/register}">Registrate aqui</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
